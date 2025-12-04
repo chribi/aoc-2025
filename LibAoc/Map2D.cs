@@ -196,11 +196,28 @@ public class Map2D {
         return Positions().First(p => this[p] == c);
     }
 
+    /// <summary>
+    /// Orthogonal Neighbors of p
+    /// </summary>
     public IEnumerable<Point2D> Neighbors(Point2D p) {
         if (p.Row > 0) yield return (p.Row - 1, p.Col);
         if (p.Col + 1 < Width) yield return (p.Row, p.Col + 1);
         if (p.Row +1 < Height) yield return (p.Row + 1, p.Col);
         if (p.Col > 0) yield return (p.Row, p.Col - 1);
+    }
+
+    /// <summary>
+    /// Neighbors (orthogonal and diagonal) of p
+    /// </summary>
+    public IEnumerable<Point2D> NeighborsDiag(Point2D p) {
+        for (var r = Math.Max(p.Row - 1, 0); r <= Math.Min(p.Row + 1, Height - 1); r++)
+        {
+            for (var c = Math.Max(p.Col - 1, 0); c <= Math.Min(p.Col + 1, Width - 1); c++)
+            {
+                if (r == p.Row && c == p.Col) continue;
+                yield return (r, c);
+            }
+        }
     }
 
     public void Print() {
