@@ -72,7 +72,7 @@ public record struct Line(Point2D P, Point2D Q) {
             }
         }
 
-        if (P.Col == Q.Row) {
+        if (P.Col == Q.Col) {
             if (Q.Row > P.Row) {
                 return (Direction.D, Length);
             } else {
